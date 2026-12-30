@@ -1,196 +1,138 @@
-﻿string? opcion;
+﻿using System;
+using System.Collections.Generic;
 
-do {
-    string nombreCliente = "";
-    string producto = "";
-    int precio = 0;
+class Program
+{
+    static void Main()
+    {
+        string[] categorias = { "Camisetas", "Chandal", "Botas", "Balones" };
 
-    Console.WriteLine("--- MENU ---");
-    Console.WriteLine();
-    Console.WriteLine("1. Camistas");
-    Console.WriteLine("2. Chandal");
-    Console.WriteLine("3. Botas");
-    Console.WriteLine("4. Balones");
-    Console.WriteLine("5. Salir");
-    Console.WriteLine();
-    Console.WriteLine("Selecciona una opcion:");
-    opcion = Console.ReadLine();
+        string[] camisetas = { "Osasuna", "Barcelona", "Real Madrid", "Juventus", "Arsenal" };
+        decimal[] preciosCamisetas = { 75, 90, 90, 85, 85 };
 
-switch (opcion){
-        case "1":
-            Console.WriteLine("Estas en la seccion de Camistas");
-            string? opcionCamisetas;
-            do {
-                Console.WriteLine("Introduce tu nombre:");
-                    nombreCliente = Console.ReadLine() ?? "";
-                if (nombreCliente.Trim() == "") {
-                    Console.WriteLine("El nombre no puede estar vacio");
-                }
-                Console.WriteLine("1. Osasuna - 75€");
-                Console.WriteLine("2. Barcelona - 90€");
-                Console.WriteLine("3. Real Madrid - 90€");
-                Console.WriteLine("4. Juventus - 85€");
-                Console.WriteLine("5. Arsenal - 85€");
-                Console.WriteLine("6. Salir");
-                Console.WriteLine();
-                opcionCamisetas = Console.ReadLine();
-            switch (opcionCamisetas) {
-                    case "1":
-                        producto = "Camista Osasuna";
-                        precio = 75;
-                        break;
-                    case "2":
-                        producto = "Camiseta Barcelona";
-                        precio = 90;
-                        break;
-                    case "3":
-                        producto = "Camiseta Real Madrid";
-                        precio = 90;
-                        break;
-                    case "4":
-                        producto = "Camiseta Juventus";
-                        precio = 85;
-                        break;
-                    case "5":
-                        producto = "Camiseta Arsenal";
-                        precio = 85;
-                        break;
-                    default:
-                        Console.WriteLine("Opcion incorrecta.");
-                        break;
-                }
-        } while (opcionCamisetas != "6");
-        break;
+        string[] chandals = { "Liverpool", "PSG", "Atletico de Madrid", "Osasuna" };
+        decimal[] preciosChandals = { 90, 100, 90, 80 };
 
-        case "2":
-            Console.WriteLine("Estas en la seccion de Chandal");
-            string? opcionChandal;
-            do { 
-                Console.WriteLine("Introduce tu nombre:");
-                    nombreCliente = Console.ReadLine() ?? "";
-                if (nombreCliente.Trim() == "") {
-                    Console.WriteLine("El nombre no puede estar vacio");
-                }
-                Console.WriteLine("1. Liverpool - 90€");
-                Console.WriteLine("2. PSG - 100€");
-                Console.WriteLine("3. Atletico de Madrid - 90€");
-                Console.WriteLine("4. Osasuna - 80€");
-                Console.WriteLine("5. Salir");
-                opcionChandal = Console.ReadLine();
-            switch (opcionChandal){
-                    case "1":
-                        producto = "Chandal Liverpool";
-                        precio = 90;
-                        break;
-                    case "2":
-                        producto = "Chandal PSG";
-                        precio = 100;
-                        break;
-                    case "3":
-                        producto = "Chandal Atletico de Madrid";
-                        precio = 90;
-                        break;
-                    case "4":
-                        producto = "Chandal Osasuna";
-                        precio = 80;
-                        break;
-                    default:
-                        Console.WriteLine("Opcion incorrecta");
-                        break;
-                }
-            } while (opcionChandal != "5");
-            break;
-        
-        case "3":
-            Console.WriteLine("Estas en la seccion de Botas");
-            string? opcionBotas;
-            do {
-                Console.WriteLine("Introduce tu nombre:");
-                    nombreCliente = Console.ReadLine() ?? "";
-                if (nombreCliente.Trim() == "") {
-                    Console.WriteLine("El nombre no puede estar vacio");
-                }
-                Console.WriteLine("1. Adidas - 120€");
-                Console.WriteLine("2. Nike - 120€");
-                Console.WriteLine("3. Puma - 105");
-                Console.WriteLine("4. Kipsta - 90€");
-                Console.WriteLine("5. Salir");
-                opcionBotas = Console.ReadLine();
-            switch (opcionBotas) {
-                case "1":
-                    producto = "Botas Adidas";
-                    precio = 120;
+        string[] botas = { "Adidas", "Nike", "Puma", "Kipsta" };
+        decimal[] preciosBotas = { 120, 120, 105, 90 };
+
+        string[] balones = { "Nike", "Puma", "Adidas", "Kipsta" };
+        decimal[] preciosBalones = { 60, 50, 70, 40 };
+
+        string[] complementos = { "Personalizacion con nombre", "Calcetines", "Bolsa de deporte", "Envoltorio de regalo" };
+        decimal[] preciosComplementos = { 15, 10, 12, 3 };
+
+        string[] modalidades = { "Recogida en tienda", "Envio a domicilio" };
+        decimal[] preciosModalidades = { 0, 5 };
+
+        List<string> clientes = new List<string>();
+        List<decimal> totales = new List<decimal>();
+        Dictionary<int, string> justificantes = new Dictionary<int, string>();
+        int[,] informe = new int[categorias.Length, modalidades.Length];
+
+        int opcion;
+        do
+        {
+            MostrarMenu();
+            opcion = LeerOpcion("Selecciona una opcion: ", 0, 4);
+
+            switch (opcion)
+            {
+                case 1:
+                    int categoria = ElegirOpcion("CATEGORIAS", categorias);
+                    string[] nombres;
+                    decimal[] precios;
+
+                    switch (categoria)
+                    {
+                        case 0:
+                            nombres = camisetas;
+                            precios = preciosCamisetas;
+                            break;
+                        case 1:
+                            nombres = chandals;
+                            precios = preciosChandals;
+                            break;
+                        case 2:
+                            nombres = botas;
+                            precios = preciosBotas;
+                            break;
+                        default:
+                            nombres = balones;
+                            precios = preciosBalones;
+                            break;
+                    }
+
+                    NuevaVenta(categoria, categorias[categoria], nombres, precios, complementos, preciosComplementos, modalidades, preciosModalidades, clientes, totales, justificantes, informe);
                     break;
-                case "2":
-                    producto = "Botas Nike";
-                    precio = 120;
+                case 2:
+                    MostrarResumen(clientes, totales);
                     break;
-                case "3":
-                    producto = "Botas Puma";
-                    precio = 105;
+                case 3:
+                    MostrarHistorial(clientes, totales, justificantes);
                     break;
-                case "4":
-                    producto = "Botas Kipsta";
-                    precio = 90;
-                    break;
-                default:
-                    Console.WriteLine("Opcion incorrecta");
+                case 4:
+                    MostrarInforme(informe, categorias, modalidades);
                     break;
                 }
-            } while (opcionBotas != "5");
-            break;
-        case "4":
-            Console.WriteLine("Estas en la seccion de Balones");
-            string? opcionBalones;
-            do {
-                Console.WriteLine("Introduce tu nombre:");
-                    nombreCliente = Console.ReadLine() ?? "";
-                if (nombreCliente.Trim() == "") {
-                    Console.WriteLine("El nombre no puede estar vacio");
-                }
-                Console.WriteLine("1. Nike - 60€");
-                Console.WriteLine("2. Puma - 50€");
-                Console.WriteLine("3. Adidas - 70€");
-                Console.WriteLine("4. Kipsta - 40€");
-                Console.WriteLine("5. Salir");
-                opcionBalones = Console.ReadLine();
-            switch (opcionBalones) {
-                    case "1":
-                        producto = "Balon Nike";
-                        precio = 60;
-                        break;
-                    case "2":
-                        producto = "Balon Puma";
-                        precio = 50;
-                        break;
-                    case "3":
-                        producto = "Balon Adidas";
-                        precio = 70;
-                        break;
-                    case "4":
-                        producto = "Balon Kipsta";
-                        precio = 40;
-                        break;
-                    default:
-                        Console.WriteLine("Opcion incorrecta");
-                        break;
-                }
-            } while (opcionBalones != "5");
-            break;
+            } while (opcion != 0);
+
+            Console.WriteLine();
+            Console.WriteLine($"Ventas realizadas: {totales.Count}");
+            Console.WriteLine($"Total acumulado: {SumarTotales(totales):0.00} €");
     }
-} while (opcion != "5");
 
-double extras = 0;
-double total = 0;
+    static string LeerTextoObligatorio(string mensaje)
+    {
+        string texto;
+        do
+        {
+            Console.Write(mensaje);
+            texto = (Console.ReadLine() ?? "").Trim();
+            if (texto == "")
+            {
+                Console.WriteLine("El texto no puede estar vacio.");
+            }
+        } while (texto == "");
+        return texto;
+    }
 
-Console.WriteLine("¿Tiene cuenta? s/n:");
-if (Console.ReadLine() == "s") {
-    extras = 10.00;
+    static int LeerOpcion(string mensaje, int minimo, int maximo)
+    {
+        while (true)
+        {
+            string texto = LeerTextoObligatorio(mensaje);
+            for (int i = minimo; i <= maximo; i++)
+            {
+                if (texto == i.ToString())
+                {
+                    return i;
+                }
+            }
+            Console.WriteLine($"Opcion incorrecta. Escribe un numero del {minimo} al {maximo}.");
+        }
+    }
+
+    static bool LeerSiNo(string mensaje)
+    {
+        while (true)
+        {
+            string respuesta = LeerTextoObligatorio(mensaje).ToLower();
+            if (respuesta == "s")
+            {
+                return true;
+            }
+            if (respuesta == "n")
+            {
+                return false;
+            }
+            Console.WriteLine("Responde s o n.");
+        }
+    }
+
+    static void MostrarMenu()
+    {
+        
+    }
 }
-double subtotal = total + extras;
 
-double descuento = 0;
-if (total > 150) {
-    descuento = total * 0.10;
-}
-double totalFinal = subtotal - descuento;
